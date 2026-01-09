@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Gallery</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f0f0f0;
+    }
+    header {
+        padding: 10px 20px;
+        background: #333;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+    header input, header select {
+        padding: 5px 10px;
+        font-size: 16px;
+        margin: 5px;
+        border-radius: 4px;
+        border: none;
+    }
+    .gallery {
+        display: grid;
+        gap: 10px;
+        padding: 10px;
+    }
+    .gallery img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        transition: transform 0.2s;
+    }
+    .gallery img:hover {
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <input type="text" id="search" placeholder="Search images..." oninput="filterImages()">
+    <label>
+        Images per row:
+        <select id="imagesPerRow" onchange="updateGrid()">
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+    </label>
+</header>
+
+<div class="gallery" id="gallery">
+    <img src="https://picsum.photos/id/1015/400/300" alt="Mountain">
+    <img src="https://picsum.photos/id/1025/400/300" alt="Dog">
+    <img src="https://picsum.photos/id/1035/400/300" alt="Lake">
+    <img src="https://picsum.photos/id/1045/400/300" alt="Forest">
+    <img src="https://picsum.photos/id/1055/400/300" alt="City">
+    <img src="https://picsum.photos/id/1065/400/300" alt="Bridge">
+</div>
+
+<script>
+function updateGrid() {
+    const gallery = document.getElementById('gallery');
+    const perRow = document.getElementById('imagesPerRow').value;
+    gallery.style.gridTemplateColumns = `repeat(${perRow}, 1fr)`;
+}
+
+function filterImages() {
+    const query = document.getElementById('search').value.toLowerCase();
+    const images = document.querySelectorAll('.gallery img');
+    images.forEach(img => {
+        if (img.alt.toLowerCase().includes(query)) {
+            img.style.display = '';
+        } else {
+            img.style.display = 'none';
+        }
+    });
+}
+
+// Set initial grid layout
+updateGrid();
+</script>
+
+</body>
+</html>
